@@ -2,6 +2,8 @@ package models
 
 import (
 	"errors"
+	"fmt"
+	"strings"
 )
 
 var ErrOutOfBounds = errors.New("indexes are out of board")
@@ -41,6 +43,34 @@ func (b *Board) RemoveSymbol(row, column int) error {
 	b.grid[row][column] = SymbolUnset
 
 	return nil
+}
+
+func (b *Board) String() string {
+	var largestSymbolSize int
+	for _, row := range b.grid {
+		for _, symbol := range row {
+			largestSymbolSize = max(largestSymbolSize, len(symbol))
+		}
+	}
+
+	var builder strings.Builder
+
+	size := len(b.grid)
+	boardSymbolOutline := "+" + strings.Repeat("-", largestSymbolSize)
+	boardOutline := strings.Repeat(boardSymbolOutline, size) + "+\n"
+
+	for _, row := range b.grid {
+		builder.WriteString(boardOutline)
+		for _, symbol := range row {
+			builder.WriteString(fmt.Sprintf("|%*s", largestSymbolSize, symbol))
+		}
+
+		builder.WriteString("|\n")
+	}
+
+	builder.WriteString(boardOutline)
+
+	return builder.String()
 }
 
 func (b *Board) validateGridBounds(row, column int) error {
