@@ -13,6 +13,11 @@ const (
 )
 
 func main() {
+	help := flag.Bool(
+		"help",
+		false,
+		"Show help",
+	)
 	playerCount := flag.Int(
 		"player-count",
 		defaultPlayerCount,
@@ -28,6 +33,13 @@ func main() {
 		defaultWinningSequence,
 		"Number of matching symbols in a sequence to win",
 	)
+
+	flag.Parse()
+
+	if *help {
+		flag.PrintDefaults()
+		return
+	}
 
 	ttt := aservices.NewTicTacToe(*playerCount, *boardSize, *winningSequence)
 
