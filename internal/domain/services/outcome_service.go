@@ -28,11 +28,12 @@ func (os *OutcomeService) winnerDirection(b models.Board, row, column int, direc
 		currentRow, currentColumn = direction(row, column, shift)
 		symbol, err := b.GetSymbol(currentRow, currentColumn)
 		if err != nil {
-			// Assertion that coordinates are within the board.
-			panic(err)
+			// Coordinates are out of board, not a winning direction.
+			return ""
 		}
 
 		if symbol != firstSymbol {
+			// Different symbol found, not a winning direction.
 			return ""
 		}
 	}
@@ -45,9 +46,7 @@ func (os *OutcomeService) winnerDirections(b models.Board, row, column int) mode
 		func(row, column int, shift int) (int, int) { return row, column + shift },
 		func(row, column int, shift int) (int, int) { return row + shift, column },
 		func(row, column int, shift int) (int, int) { return row + shift, column + shift },
-		func(row, column int, shift int) (int, int) {
-			return row + os.winningSequence - 1 - shift, column + shift
-		},
+		func(row, column int, shift int) (int, int) { return row - shift, column + shift },
 	}
 	for _, direction := range directions {
 		winner := os.winnerDirection(b, row, column, direction)
@@ -60,8 +59,8 @@ func (os *OutcomeService) winnerDirections(b models.Board, row, column int) mode
 }
 
 func (os *OutcomeService) Winner(b models.Board) models.Symbol {
-	for row := 0; row <= b.Size()-os.winningSequence; row++ {
-		for column := 0; column <= b.Size()-os.winningSequence; column++ {
+	for row := range b.Size() {
+		for column := range b.Size() {
 			winner := os.winnerDirections(b, row, column)
 			if winner != "" {
 				return winner
