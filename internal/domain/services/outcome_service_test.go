@@ -40,8 +40,10 @@ func TestOutcomeService_Winner(t *testing.T) {
 		{"2 vertical", [][2]int{{0, 0}, {0, 1}}, ""},
 		{"2 backslash", [][2]int{{0, 0}, {1, 1}}, ""},
 		{"2 slash", [][2]int{{0, 1}, {1, 0}}, ""},
-		{"3 horizontal", [][2]int{{0, 0}, {1, 0}, {2, 0}}, symbol},
-		{"3 vertical", [][2]int{{0, 0}, {0, 1}, {0, 2}}, symbol},
+		{"3 horizontal top", [][2]int{{0, 0}, {1, 0}, {2, 0}}, symbol},
+		{"3 horizontal down", [][2]int{{0, 2}, {1, 2}, {2, 2}}, symbol},
+		{"3 vertical left", [][2]int{{0, 0}, {0, 1}, {0, 2}}, symbol},
+		{"3 vertical right", [][2]int{{2, 0}, {2, 1}, {2, 2}}, symbol},
 		{"3 backslash", [][2]int{{0, 0}, {1, 1}, {2, 2}}, symbol},
 		{"3 slash", [][2]int{{0, 2}, {1, 1}, {2, 0}}, symbol},
 	}
