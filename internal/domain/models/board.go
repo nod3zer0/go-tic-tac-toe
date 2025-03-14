@@ -26,6 +26,10 @@ func NewBoard(size int) Board {
 	}
 }
 
+func (b *Board) Size() int {
+	return len(b.grid)
+}
+
 func (b *Board) SetSymbol(row, column int, s Symbol) error {
 	err := b.validateGridBounds(row, column)
 	if err != nil {
