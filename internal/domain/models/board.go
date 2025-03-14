@@ -6,7 +6,10 @@ import (
 	"strings"
 )
 
-var ErrOutOfBounds = errors.New("indexes are out of board")
+var (
+	ErrOutOfBounds  = errors.New("indexes are out of board")
+	ErrSymbolPlaced = errors.New("symbol is placed already")
+)
 
 type Board struct {
 	grid [][]Symbol
@@ -32,6 +35,24 @@ func (b *Board) SetSymbol(row, column int, s Symbol) error {
 	b.grid[row][column] = s
 
 	return nil
+}
+
+func (b *Board) IsTaken(row, column int) (bool, error) {
+	err := b.validateGridBounds(row, column)
+	if err != nil {
+		return false, err
+	}
+
+	return b.grid[row][column] != "", nil
+}
+
+func (b *Board) GetSymbol(row, column int) (Symbol, error) {
+	err := b.validateGridBounds(row, column)
+	if err != nil {
+		return "", err
+	}
+
+	return b.grid[row][column], nil
 }
 
 func (b *Board) RemoveSymbol(row, column int) error {
