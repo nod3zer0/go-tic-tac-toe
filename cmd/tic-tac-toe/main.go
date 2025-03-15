@@ -2,15 +2,16 @@ package main
 
 import (
 	"flag"
+	"log"
 	"os"
 
 	aservices "gitlab.fi.muni.cz/pv260/RedHat/team-5/tictactoe/internal/application/services"
 )
 
 const (
-	defaultPlayerCount     = 2
-	defaultBoardSize       = 3
-	defaultWinningSequence = 3
+	minimalPlayerCount     = 2
+	minimalBoardSize       = 3
+	minimalWinningSequence = 3
 )
 
 func main() {
@@ -21,17 +22,17 @@ func main() {
 	)
 	playerCount := flag.Int(
 		"player-count",
-		defaultPlayerCount,
+		minimalPlayerCount,
 		"Number of players",
 	)
 	boardSize := flag.Int(
 		"board-size",
-		defaultBoardSize,
+		minimalBoardSize,
 		"Length and width of square board",
 	)
 	winningSequence := flag.Int(
 		"winning-sequence",
-		defaultWinningSequence,
+		minimalWinningSequence,
 		"Number of matching symbols in a sequence to win",
 	)
 
@@ -40,6 +41,18 @@ func main() {
 	if *help {
 		flag.PrintDefaults()
 		return
+	}
+
+	if *playerCount < minimalPlayerCount {
+		log.Fatalf("Player count must be at least %d.", minimalPlayerCount)
+	}
+
+	if *boardSize < minimalBoardSize {
+		log.Fatalf("Board size must be at least %d.", minimalBoardSize)
+	}
+
+	if *winningSequence < minimalWinningSequence {
+		log.Fatalf("Winning sequence must be at least %d.", minimalWinningSequence)
 	}
 
 	ttt := aservices.NewTicTacToe(*playerCount, *boardSize, *winningSequence)
