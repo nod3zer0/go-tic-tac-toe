@@ -2,6 +2,7 @@ package main
 
 import (
 	"flag"
+	"os"
 
 	aservices "gitlab.fi.muni.cz/pv260/RedHat/team-5/tictactoe/internal/application/services"
 )
@@ -43,5 +44,5 @@ func main() {
 
 	ttt := aservices.NewTicTacToe(*playerCount, *boardSize, *winningSequence)
 
-	ttt.Play()
+	ttt.Play(os.Stdin, os.Stdout)
 }
