@@ -52,10 +52,16 @@ func (ms *MoveService) Remove(n int, board models.Board, player models.Player) {
 	panic("not implemented")
 }
 
-func (ms *MoveService) Rollback(n int, board models.Board, player models.Player) {
-	_ = n
-	_ = board
-	_ = player
+func (ms *MoveService) Rollback(n int, board models.Board) error {
+	moveIndex := len(ms.moves) - n - 1
+	rollbackableMoves := ms.moves[moveIndex:]
+	m := moves.NewRollbackMove(rollbackableMoves)
 
-	panic("not implemented")
+	err := m.Apply(board)
+	if err != nil {
+		return fmt.Errorf("could not apply rollback move: %w", err)
+	}
+
+	ms.moves = ms.moves[:moveIndex]
+	return nil
 }
