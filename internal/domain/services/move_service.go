@@ -36,12 +36,20 @@ func (ms *MoveService) Swap(n int, board models.Board, player models.Player) {
 	panic("not implemented")
 }
 
-func (ms *MoveService) Place(n int, board models.Board, player models.Player) {
-	_ = n
-	_ = board
-	_ = player
+// Place places n random symbols on board. Returns error if there is not enough empty places.
+func (ms *MoveService) Place(n int, board models.Board, players []models.Player) error {
+	m, err := moves.NewPlaceMove(n, board, players)
+	if err != nil {
+		return fmt.Errorf("could not initialize place move: %w", err)
+	}
 
-	panic("not implemented")
+	err = m.Apply(board)
+	if err != nil {
+		return fmt.Errorf("could not apply place move: %w", err)
+	}
+
+	ms.moves = append(ms.moves, m)
+	return nil
 }
 
 func (ms *MoveService) Remove(n int, board models.Board, player models.Player) {

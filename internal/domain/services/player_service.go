@@ -51,3 +51,7 @@ func (ps *PlayerService) NextPlayer() models.Player {
 
 	return ps.CurrentPlayer()
 }
+
+func (ps *PlayerService) AllPlayers() []models.Player {
+	return ps.players
+}
