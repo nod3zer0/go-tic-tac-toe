@@ -38,6 +38,25 @@ func (ttt *TicTacToe) Play(input io.Reader, output io.Writer) {
 
 	// main game loop
 	for {
+		if !ttt.userInputLoop(reader, writer, player) {
+			return
+		}
+
+		ttt.printBoard(writer)
+
+		winner := ttt.OutcomeService.Winner(ttt.Board)
+		if winner != "" {
+			ttt.printWinner(writer, winner)
+			return
+		}
+
+		player = ttt.PlayerService.NextPlayer()
+	}
+}
+
+// Keeps asking user for input until they provide valid move. Returns true if game should continue.
+func (ttt *TicTacToe) userInputLoop(reader *bufio.Reader, writer *bufio.Writer, player models.Player) bool {
+	for {
 		ttt.showCurrentPlayer(writer, player)
 
 		row, col, err := ttt.getPlayerMove(reader, writer)
@@ -45,7 +64,7 @@ func (ttt *TicTacToe) Play(input io.Reader, output io.Writer) {
 			if errors.Is(err, io.EOF) {
 				fmt.Fprintln(writer, "Game ended due to EOF.")
 				writer.Flush()
-				return
+				return false
 			}
 			fmt.Fprintln(writer, "Invalid move:", err)
 			writer.Flush()
@@ -59,15 +78,7 @@ func (ttt *TicTacToe) Play(input io.Reader, output io.Writer) {
 			continue
 		}
 
-		ttt.printBoard(writer)
-
-		winner := ttt.OutcomeService.Winner(ttt.Board)
-		if winner != "" {
-			ttt.printWinner(writer, winner)
-			return
-		}
-
-		player = ttt.PlayerService.NextPlayer()
+		return true
 	}
 }
 
