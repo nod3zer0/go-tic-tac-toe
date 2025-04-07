@@ -61,9 +61,12 @@ func (ttt *TicTacToe) Play(input io.Reader, output io.Writer) {
 
 		ttt.printBoard(writer)
 
-		if ttt.checkGameEnd(writer, player) {
+		winner := ttt.OutcomeService.Winner(ttt.Board)
+		if winner != "" {
+			ttt.printWinner(writer, winner)
 			return
 		}
+
 		player = ttt.PlayerService.NextPlayer()
 	}
 }
@@ -101,13 +104,7 @@ func (ttt *TicTacToe) printBoard(writer *bufio.Writer) {
 	writer.Flush()
 }
 
-func (ttt *TicTacToe) checkGameEnd(writer *bufio.Writer, player models.Player) bool {
-	winner := ttt.OutcomeService.Winner(ttt.Board)
-	if winner != "" {
-		fmt.Fprintf(writer, "Player %s wins!\n", player.Symbol)
-		writer.Flush()
-		return true
-	}
-
-	return false
+func (ttt *TicTacToe) printWinner(writer *bufio.Writer, winner models.Symbol) {
+	fmt.Fprintf(writer, "Player %s wins!\n", winner)
+	writer.Flush()
 }
