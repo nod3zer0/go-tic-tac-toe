@@ -38,8 +38,7 @@ func (ttt *TicTacToe) Play(input io.Reader, output io.Writer) {
 
 	// main game loop
 	for {
-		fmt.Fprintf(writer, "Player %s's turn\n", player.Symbol)
-		writer.Flush()
+		ttt.showCurrentPlayer(writer, player)
 
 		row, col, err := ttt.getPlayerMove(reader, writer)
 		if err != nil {
@@ -67,6 +66,11 @@ func (ttt *TicTacToe) Play(input io.Reader, output io.Writer) {
 		}
 		player = ttt.PlayerService.NextPlayer()
 	}
+}
+
+func (ttt *TicTacToe) showCurrentPlayer(writer *bufio.Writer, player models.Player) {
+	fmt.Fprintf(writer, "Player %s's turn\n", player.Symbol)
+	writer.Flush()
 }
 
 func (ttt *TicTacToe) showInitialBoard(writer *bufio.Writer) {
