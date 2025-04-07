@@ -108,11 +108,14 @@ var ErrMoveNotRecognized = errors.New("move is not recognized")
 
 // Tries to parse user input and run the appropriate function. Returns true on success.
 func (ttt *TicTacToe) interpretInput(input string) error {
-	var row, col int
+	var row, col, n int
 	var moveError error
 
+	// other moves shall be added when implemented
 	if _, err := fmt.Sscanf(input, "%d %d", &row, &col); err == nil {
 		moveError = ttt.MoveService.Basic(row, col, ttt.Board, ttt.PlayerService.CurrentPlayer())
+	} else if _, err := fmt.Sscanf(input, "R %d", &n); err == nil {
+		moveError = ttt.MoveService.Rollback(n, ttt.Board)
 	} else {
 		moveError = ErrMoveNotRecognized
 	}
