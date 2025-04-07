@@ -34,11 +34,11 @@ func (ttt *TicTacToe) Play(input io.Reader, output io.Writer) {
 
 	ttt.showInitialBoard(writer)
 
-	player := ttt.PlayerService.NextPlayer()
+	ttt.PlayerService.NextPlayer()
 
 	// main game loop
 	for {
-		if !ttt.userInputLoop(reader, writer, player) {
+		if !ttt.userInputLoop(reader, writer) {
 			return
 		}
 
@@ -50,28 +50,28 @@ func (ttt *TicTacToe) Play(input io.Reader, output io.Writer) {
 			return
 		}
 
-		player = ttt.PlayerService.NextPlayer()
+		ttt.PlayerService.NextPlayer()
 	}
 }
 
 // Keeps asking user for input until they provide valid move. Returns true if game should continue.
-func (ttt *TicTacToe) userInputLoop(reader *bufio.Reader, writer *bufio.Writer, player models.Player) bool {
+func (ttt *TicTacToe) userInputLoop(reader *bufio.Reader, writer *bufio.Writer) bool {
 	for {
-		ttt.showCurrentPlayer(writer, player)
+		ttt.showCurrentPlayer(writer, ttt.PlayerService.CurrentPlayer())
 
-		row, col, err := ttt.getPlayerMove(reader, writer)
+		input, err := ttt.getPlayerInput(reader, writer)
 		if err != nil {
 			if errors.Is(err, io.EOF) {
 				fmt.Fprintln(writer, "Game ended due to EOF.")
 				writer.Flush()
 				return false
 			}
-			fmt.Fprintln(writer, "Invalid move:", err)
+			fmt.Fprintln(writer, "Failed to read input:", err)
 			writer.Flush()
 			continue
 		}
 
-		err = ttt.MoveService.Basic(row, col, ttt.Board, player)
+		err = ttt.interpretInput(input)
 		if err != nil {
 			fmt.Fprintln(writer, "Invalid move:", err)
 			writer.Flush()
@@ -92,22 +92,32 @@ func (ttt *TicTacToe) showInitialBoard(writer *bufio.Writer) {
 	writer.Flush()
 }
 
-func (ttt *TicTacToe) getPlayerMove(reader *bufio.Reader, writer *bufio.Writer) (int, int, error) {
-	var row, col int
-
-	fmt.Fprint(writer, "Enter your move (row and column): ")
+func (ttt *TicTacToe) getPlayerInput(reader *bufio.Reader, writer *bufio.Writer) (string, error) {
+	fmt.Fprint(writer, "Enter your move: ")
 	writer.Flush()
-	parsed, err := fmt.Fscanf(reader, "%d %d\n", &row, &col)
+
+	input, err := reader.ReadString('\n')
 	if err != nil {
-		if errors.Is(err, io.EOF) {
-			return -1, -1, io.EOF
-		}
-		if parsed == 0 { // Flush the input buffer if none were parsed
-			_, _ = reader.ReadString('\n')
-		}
-		return -1, -1, fmt.Errorf("failed to scan input: %w", err)
+		return "", fmt.Errorf("failed to scan input: %w", err)
 	}
-	return row, col, nil
+
+	return input, nil
+}
+
+var ErrMoveNotRecognized = errors.New("move is not recognized")
+
+// Tries to parse user input and run the appropriate function. Returns true on success.
+func (ttt *TicTacToe) interpretInput(input string) error {
+	var row, col int
+	var moveError error
+
+	if _, err := fmt.Sscanf(input, "%d %d", &row, &col); err == nil {
+		moveError = ttt.MoveService.Basic(row, col, ttt.Board, ttt.PlayerService.CurrentPlayer())
+	} else {
+		moveError = ErrMoveNotRecognized
+	}
+
+	return moveError
 }
 
 func (ttt *TicTacToe) printBoard(writer *bufio.Writer) {
