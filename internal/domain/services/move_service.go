@@ -52,12 +52,17 @@ func (ms *MoveService) Place(n int, board models.Board, players []models.Player)
 	return nil
 }
 
-func (ms *MoveService) Remove(n int, board models.Board, player models.Player) {
-	_ = n
-	_ = board
-	_ = player
-
-	panic("not implemented")
+func (ms *MoveService) Remove(n int, board models.Board) error {
+	m, err := moves.NewRemoveMove(n, board)
+	if err != nil {
+		return fmt.Errorf("could not initialize place move: %w", err)
+	}
+	err = m.Apply(board)
+	if err != nil {
+		return fmt.Errorf("could not apply place move: %w", err)
+	}
+	ms.moves = append(ms.moves, m)
+	return nil
 }
 
 func (ms *MoveService) Rollback(n int, board models.Board) error {
