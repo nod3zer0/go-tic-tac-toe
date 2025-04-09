@@ -45,7 +45,7 @@ func (ttt *TicTacToe) Play(input io.Reader, output io.Writer) {
 		ttt.printBoard(writer)
 
 		winner := ttt.OutcomeService.Winner(ttt.Board)
-		if winner != "" {
+		if winner != models.SymbolUnset {
 			ttt.printWinner(writer, winner)
 			return
 		}

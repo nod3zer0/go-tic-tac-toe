@@ -41,9 +41,9 @@ func (bm BasicMove) Apply(b models.Board) error {
 
 // Revert implements Move.
 func (bm BasicMove) Revert(b models.Board) error {
-	err := b.SetSymbol(bm.coordinates.Row, bm.coordinates.Column, models.SymbolUnset)
+	err := b.RemoveSymbol(bm.coordinates.Row, bm.coordinates.Column)
 	if err != nil {
-		return fmt.Errorf("failed setting symbol: %w", err)
+		return fmt.Errorf("failed removing symbol: %w", err)
 	}
 
 	return nil
