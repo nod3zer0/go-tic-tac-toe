@@ -60,8 +60,11 @@ func NewSwapMove(n int, board models.Board) (SwapMove, error) {
 
 	for i := range n {
 		originalSymbol, err := board.GetSymbolCoords(originalCoordinates[i])
-		symbol, err := board.GetSymbolCoords(coordinates[i])
+		if err != nil {
+			return SwapMove{}, fmt.Errorf("could not get symbol: %w", err)
+		}
 
+		symbol, err := board.GetSymbolCoords(coordinates[i])
 		if err != nil {
 			return SwapMove{}, fmt.Errorf("could not get symbol: %w", err)
 		}
