@@ -35,11 +35,11 @@ func TestOutcomeService_Winner(t *testing.T) {
 		coordinates [][2]int
 		want        models.Symbol
 	}{
-		{"empty board", [][2]int{}, ""},
-		{"2 horizontal", [][2]int{{0, 0}, {1, 0}}, ""},
-		{"2 vertical", [][2]int{{0, 0}, {0, 1}}, ""},
-		{"2 backslash", [][2]int{{0, 0}, {1, 1}}, ""},
-		{"2 slash", [][2]int{{0, 1}, {1, 0}}, ""},
+		{"empty board", [][2]int{}, models.SymbolUnset},
+		{"2 horizontal", [][2]int{{0, 0}, {1, 0}}, models.SymbolUnset},
+		{"2 vertical", [][2]int{{0, 0}, {0, 1}}, models.SymbolUnset},
+		{"2 backslash", [][2]int{{0, 0}, {1, 1}}, models.SymbolUnset},
+		{"2 slash", [][2]int{{0, 1}, {1, 0}}, models.SymbolUnset},
 		{"3 horizontal top", [][2]int{{0, 0}, {1, 0}, {2, 0}}, symbol},
 		{"3 horizontal down", [][2]int{{0, 2}, {1, 2}, {2, 2}}, symbol},
 		{"3 vertical left", [][2]int{{0, 0}, {0, 1}, {0, 2}}, symbol},

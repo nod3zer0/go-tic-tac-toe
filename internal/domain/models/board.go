@@ -19,6 +19,11 @@ func NewBoard(size int) Board {
 	grid := make([][]Symbol, size)
 	for i := range size {
 		grid[i] = make([]Symbol, size)
+
+		// Initialize with unset symbol
+		for j := range size {
+			grid[i][j] = SymbolUnset
+		}
 	}
 
 	return Board{
@@ -47,7 +52,7 @@ func (b *Board) IsTaken(row, column int) (bool, error) {
 		return false, err
 	}
 
-	return b.grid[row][column] != "", nil
+	return b.grid[row][column] != SymbolUnset, nil
 }
 
 func (b *Board) GetSymbol(row, column int) (Symbol, error) {

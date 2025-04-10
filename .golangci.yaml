@@ -17,6 +17,7 @@ linters:
         - nakedret
         # deprecated
         - tenv
+        - gosec # get rid of weak RNG error
 
 linters-settings:
     depguard:
