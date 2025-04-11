@@ -8,15 +8,20 @@ import (
 	dservices "gitlab.fi.muni.cz/pv260/RedHat/team-5/tictactoe/internal/domain/services"
 )
 
+func testData() (ms dservices.MoveService, player models.Player, size int) {
+	ms = dservices.NewMoveService()
+	player = models.NewPlayer("#")
+	size = 3
+
+	return
+}
+
 func TestMoveService_Basic(t *testing.T) {
 	t.Parallel()
 
-	ms := dservices.NewMoveService()
-	player := models.NewPlayer("#")
-	size := 3
-
 	t.Run("Add symbol to valid location", func(t *testing.T) {
 		t.Parallel()
+		ms, player, size := testData()
 
 		board := models.NewBoard(size)
 		var row int
@@ -36,6 +41,7 @@ func TestMoveService_Basic(t *testing.T) {
 
 	t.Run("Add symbol to invalid location", func(t *testing.T) {
 		t.Parallel()
+		ms, player, size := testData()
 
 		board := models.NewBoard(size)
 		row := size
@@ -49,6 +55,7 @@ func TestMoveService_Basic(t *testing.T) {
 
 	t.Run("Add symbol twice", func(t *testing.T) {
 		t.Parallel()
+		ms, player, size := testData()
 
 		board := models.NewBoard(size)
 		var row int
