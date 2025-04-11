@@ -116,6 +116,8 @@ func (ttt *TicTacToe) interpretInput(input string) error {
 		moveError = ttt.MoveService.Basic(row, col, ttt.Board, ttt.PlayerService.CurrentPlayer())
 	} else if _, err := fmt.Sscanf(input, "P %d", &n); err == nil {
 		moveError = ttt.MoveService.Place(n, ttt.Board, ttt.PlayerService.AllPlayers())
+	} else if _, err := fmt.Sscanf(input, "D %d", &n); err == nil {
+		moveError = ttt.MoveService.Remove(n, ttt.Board)
 	} else if _, err := fmt.Sscanf(input, "R %d", &n); err == nil {
 		moveError = ttt.MoveService.Rollback(n, ttt.Board)
 	} else {
