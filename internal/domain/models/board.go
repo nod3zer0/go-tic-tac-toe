@@ -46,6 +46,10 @@ func (b *Board) SetSymbol(row, column int, s Symbol) error {
 	return nil
 }
 
+func (b *Board) SetSymbolCoords(coordinates Coordinates, s Symbol) error {
+	return b.SetSymbol(coordinates.Row, coordinates.Column, s)
+}
+
 func (b *Board) IsTaken(row, column int) (bool, error) {
 	err := b.validateGridBounds(row, column)
 	if err != nil {
@@ -53,6 +57,10 @@ func (b *Board) IsTaken(row, column int) (bool, error) {
 	}
 
 	return b.grid[row][column] != SymbolUnset, nil
+}
+
+func (b *Board) IsTakenCoords(coordinates Coordinates) (bool, error) {
+	return b.IsTaken(coordinates.Row, coordinates.Column)
 }
 
 func (b *Board) GetSymbol(row, column int) (Symbol, error) {
@@ -64,6 +72,10 @@ func (b *Board) GetSymbol(row, column int) (Symbol, error) {
 	return b.grid[row][column], nil
 }
 
+func (b *Board) GetSymbolCoords(coordinates Coordinates) (Symbol, error) {
+	return b.GetSymbol(coordinates.Row, coordinates.Column)
+}
+
 func (b *Board) RemoveSymbol(row, column int) error {
 	err := b.validateGridBounds(row, column)
 	if err != nil {
@@ -73,6 +85,10 @@ func (b *Board) RemoveSymbol(row, column int) error {
 	b.grid[row][column] = SymbolUnset
 
 	return nil
+}
+
+func (b *Board) RemoveSymbolCoords(coordinates Coordinates) error {
+	return b.RemoveSymbol(coordinates.Row, coordinates.Column)
 }
 
 func (b *Board) String() string {

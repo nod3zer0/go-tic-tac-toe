@@ -120,6 +120,8 @@ func (ttt *TicTacToe) interpretInput(input string) error {
 		moveError = ttt.MoveService.Remove(n, ttt.Board)
 	} else if _, err := fmt.Sscanf(input, "R %d", &n); err == nil {
 		moveError = ttt.MoveService.Rollback(n, ttt.Board)
+	} else if _, err := fmt.Sscanf(input, "S %d", &n); err == nil {
+		moveError = ttt.MoveService.Swap(n, ttt.Board)
 	} else {
 		moveError = ErrMoveNotRecognized
 	}

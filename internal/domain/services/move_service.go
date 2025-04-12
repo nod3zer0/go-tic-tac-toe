@@ -41,12 +41,19 @@ func (ms *MoveService) Basic(row, column int, board models.Board, player models.
 	return nil
 }
 
-func (ms *MoveService) Swap(n int, board models.Board, player models.Player) {
-	_ = n
-	_ = board
-	_ = player
+func (ms *MoveService) Swap(n int, board models.Board) error {
+	m, err := moves.NewSwapMove(n, board)
+	if err != nil {
+		return fmt.Errorf("could not initialize swap move: %w", err)
+	}
 
-	panic("not implemented")
+	err = m.Apply(board)
+	if err != nil {
+		return fmt.Errorf("could not apply swap move: %w", err)
+	}
+
+	ms.moves = append(ms.moves, m)
+	return nil
 }
 
 // Place places n random symbols on board. Returns error if there is not enough empty places.
