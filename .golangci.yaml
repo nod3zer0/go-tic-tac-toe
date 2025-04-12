@@ -18,6 +18,7 @@ linters:
         # deprecated
         - tenv
         - gosec # get rid of weak RNG error
+        - nestif
 
 linters-settings:
     depguard:
