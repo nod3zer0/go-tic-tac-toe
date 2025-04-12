@@ -35,6 +35,10 @@ func takenCoordinates(board models.Board) ([]models.Coordinates, error) {
 var ErrNotEnoughSymbolsPlaced = errors.New("is more than the number of symbols placed")
 
 func NewSwapMove(n int, board models.Board) (SwapMove, error) {
+	if n <= 1 {
+		return SwapMove{}, fmt.Errorf("%d %w", n, "must be greater than 1")
+	}
+
 	originalCoordinates, err := takenCoordinates(board)
 	if err != nil {
 		return SwapMove{}, err
@@ -44,19 +48,19 @@ func NewSwapMove(n int, board models.Board) (SwapMove, error) {
 		return SwapMove{}, fmt.Errorf("%d %w", n, ErrNotEnoughSymbolsPlaced)
 	}
 
-	coordinates := make([]models.Coordinates, len(originalCoordinates))
-	copy(coordinates, originalCoordinates)
-
 	rand.Shuffle(len(originalCoordinates), func(i, j int) {
 		originalCoordinates[i], originalCoordinates[j] = originalCoordinates[j], originalCoordinates[i]
 	})
+
+	coordinates := make([]models.Coordinates, len(originalCoordinates))
+	copy(coordinates, originalCoordinates)
 
 	rand.Shuffle(n, func(i, j int) {
 		coordinates[i], coordinates[j] = coordinates[j], coordinates[i]
 	})
 
 	placements := make(map[models.Coordinates]models.Player)
-	orignalPlacements := make(map[models.Coordinates]models.Player)
+	originalPlacements := make(map[models.Coordinates]models.Player)
 
 	for i := range n {
 		originalSymbol, err := board.GetSymbolCoords(originalCoordinates[i])
@@ -69,11 +73,11 @@ func NewSwapMove(n int, board models.Board) (SwapMove, error) {
 			return SwapMove{}, fmt.Errorf("could not get symbol: %w", err)
 		}
 
-		orignalPlacements[originalCoordinates[i]] = models.NewPlayer(originalSymbol)
+		originalPlacements[originalCoordinates[i]] = models.NewPlayer(originalSymbol)
 		placements[originalCoordinates[i]] = models.NewPlayer(symbol)
 	}
 
-	return SwapMove{originalPlacements: orignalPlacements, placements: placements}, nil
+	return SwapMove{originalPlacements: originalPlacements, placements: placements}, nil
 }
 
 // Apply implements Move.
