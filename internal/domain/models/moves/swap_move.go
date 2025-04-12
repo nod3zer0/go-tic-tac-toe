@@ -34,9 +34,11 @@ func takenCoordinates(board models.Board) ([]models.Coordinates, error) {
 
 var ErrNotEnoughSymbolsPlaced = errors.New("is more than the number of symbols placed")
 
+var ErrSwapNumberTooLow = errors.New("must be greater than 1")
+
 func NewSwapMove(n int, board models.Board) (SwapMove, error) {
 	if n <= 1 {
-		return SwapMove{}, fmt.Errorf("%d %w", n, "must be greater than 1")
+		return SwapMove{}, fmt.Errorf("%d %w", n, ErrSwapNumberTooLow)
 	}
 
 	originalCoordinates, err := takenCoordinates(board)
