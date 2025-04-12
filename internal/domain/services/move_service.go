@@ -7,6 +7,19 @@ import (
 	"gitlab.fi.muni.cz/pv260/RedHat/team-5/tictactoe/internal/domain/models/moves"
 )
 
+type RollbackMoveError struct {
+	Requested int
+	Maximum   int
+}
+
+func (rme *RollbackMoveError) Error() string {
+	return fmt.Sprintf(
+		"requested moves to rollback is greater than actual move count: requested %d, moves count %d",
+		rme.Requested,
+		rme.Maximum,
+	)
+}
+
 type MoveService struct {
 	moves []moves.Move
 }
@@ -66,7 +79,14 @@ func (ms *MoveService) Remove(n int, board models.Board) error {
 }
 
 func (ms *MoveService) Rollback(n int, board models.Board) error {
-	moveIndex := len(ms.moves) - n - 1
+	if n > len(ms.moves) {
+		return &RollbackMoveError{
+			Requested: n,
+			Maximum:   len(ms.moves),
+		}
+	}
+
+	moveIndex := len(ms.moves) - n
 	rollbackableMoves := ms.moves[moveIndex:]
 	m := moves.NewRollbackMove(rollbackableMoves)
 
