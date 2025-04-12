@@ -32,12 +32,12 @@ func (os *OutcomeService) winnerDirection(b models.Board, row, column int, direc
 		symbol, err := b.GetSymbol(currentRow, currentColumn)
 		if err != nil {
 			// Coordinates are out of board, not a winning direction.
-			return ""
+			return models.SymbolUnset
 		}
 
 		if symbol != firstSymbol {
 			// Different symbol found, not a winning direction.
-			return ""
+			return models.SymbolUnset
 		}
 	}
 
@@ -53,23 +53,23 @@ func (os *OutcomeService) winnerDirections(b models.Board, row, column int) mode
 	}
 	for _, direction := range directions {
 		winner := os.winnerDirection(b, row, column, direction)
-		if winner != "" {
+		if winner != models.SymbolUnset {
 			return winner
 		}
 	}
 
-	return ""
+	return models.SymbolUnset
 }
 
 func (os *OutcomeService) Winner(b models.Board) models.Symbol {
 	for row := range b.Size() {
 		for column := range b.Size() {
 			winner := os.winnerDirections(b, row, column)
-			if winner != "" {
+			if winner != models.SymbolUnset {
 				return winner
 			}
 		}
 	}
 
-	return ""
+	return models.SymbolUnset
 }

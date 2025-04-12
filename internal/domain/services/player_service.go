@@ -34,14 +34,24 @@ func (ps *PlayerService) InitializePlayers(playerCount int) {
 			Symbol: symbol,
 		}
 	}
+
+	ps.playerIndex = -1
+}
+
+func (ps *PlayerService) CurrentPlayer() models.Player {
+	return ps.players[ps.playerIndex]
 }
 
 func (ps *PlayerService) NextPlayer() models.Player {
+	ps.playerIndex++
+
 	if ps.playerIndex == len(ps.players) {
 		ps.playerIndex = 0
 	}
 
-	p := ps.players[ps.playerIndex]
-	ps.playerIndex++
-	return p
+	return ps.CurrentPlayer()
+}
+
+func (ps *PlayerService) AllPlayers() []models.Player {
+	return ps.players
 }

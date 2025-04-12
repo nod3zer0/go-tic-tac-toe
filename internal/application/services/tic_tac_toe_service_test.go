@@ -82,7 +82,7 @@ func TestTicTacToeService_EOF(t *testing.T) {
 
 func TestTicTacToeService_InvalidInput(t *testing.T) {
 	t.Parallel()
-	input := "asdasdasda"
+	input := "asdasdasda\n"
 	expectedOutput := "Invalid move"
 
 	mockInput := strings.NewReader(input)
