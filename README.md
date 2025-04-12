@@ -53,7 +53,15 @@ project.
 ./bin/tic-tac-toe -player-count=3 -board-size=5 -winning-sequence=4
 ```
 
-## Additional commands
+## Commands
+
+| Move     | Example | Meaning                        |
+|----------|---------|--------------------------------|
+| Basic    | 0 0     | adds symbol to top left corner |
+| Swap     | S 4     | swaps random 4 symbols         |
+| Place    | P 3     | places random 3 symbols        |
+| Remove   | D 2     | deletes random 2 symbols       |
+| Rollback | R 1     | rolls back last turn           |
 
 ### Lint the code
 
