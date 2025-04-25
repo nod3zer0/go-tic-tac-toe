@@ -80,3 +80,7 @@ func (p PlaceMove) Revert(board models.Board) error {
 
 	return nil
 }
+
+func (p PlaceMove) Placements() map[models.Coordinates]models.Player {
+	return p.placements
+}
