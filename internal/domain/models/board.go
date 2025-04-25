@@ -11,10 +11,12 @@ var (
 	ErrSymbolPlaced = errors.New("symbol is placed already")
 )
 
+// Board to play the game on, represented as two-dimensional grid of symbols.
 type Board struct {
 	grid [][]Symbol
 }
 
+// NewBoard creates board of size * size empty squares.
 func NewBoard(size int) Board {
 	grid := make([][]Symbol, size)
 	for i := range size {
@@ -31,10 +33,13 @@ func NewBoard(size int) Board {
 	}
 }
 
+// Size returns number of squares in rows and columns.
 func (b *Board) Size() int {
 	return len(b.grid)
 }
 
+// SetSymbol sets given symbol to given row and column on board.
+// Returns error when coordinates are out of board bounds.
 func (b *Board) SetSymbol(row, column int, s Symbol) error {
 	err := b.validateGridBounds(row, column)
 	if err != nil {
@@ -50,6 +55,8 @@ func (b *Board) SetSymbolCoords(coordinates Coordinates, s Symbol) error {
 	return b.SetSymbol(coordinates.Row, coordinates.Column, s)
 }
 
+// IsTaken determines whether square with given row and column contains symbol.
+// Returns error when coordinates are out of board bounds.
 func (b *Board) IsTaken(row, column int) (bool, error) {
 	err := b.validateGridBounds(row, column)
 	if err != nil {
@@ -63,6 +70,8 @@ func (b *Board) IsTakenCoords(coordinates Coordinates) (bool, error) {
 	return b.IsTaken(coordinates.Row, coordinates.Column)
 }
 
+// GetSymbol retrieves symbol present at given row and column on the board.
+// Returns error when coordinates are out of board bounds.
 func (b *Board) GetSymbol(row, column int) (Symbol, error) {
 	err := b.validateGridBounds(row, column)
 	if err != nil {
@@ -76,6 +85,8 @@ func (b *Board) GetSymbolCoords(coordinates Coordinates) (Symbol, error) {
 	return b.GetSymbol(coordinates.Row, coordinates.Column)
 }
 
+// RemoveSymbol makes square at given row and column unoccupied.
+// Returns error when coordinates are out of board bounds.
 func (b *Board) RemoveSymbol(row, column int) error {
 	err := b.validateGridBounds(row, column)
 	if err != nil {
