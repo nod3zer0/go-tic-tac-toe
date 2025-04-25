@@ -83,3 +83,7 @@ func (p RemoveMove) Revert(board models.Board) error {
 
 	return nil
 }
+
+func (p RemoveMove) Placements() map[models.Coordinates]models.Player {
+	return p.placements
+}
