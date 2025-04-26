@@ -35,6 +35,7 @@ func (ps *PlayerService) InitializePlayers(playerCount int) {
 		}
 	}
 
+	// -1 so that it is 0 after increment in NextPlayer
 	ps.playerIndex = -1
 }
 
@@ -45,6 +46,7 @@ func (ps *PlayerService) CurrentPlayer() models.Player {
 func (ps *PlayerService) NextPlayer() models.Player {
 	ps.playerIndex++
 
+	// Out of bounds, get back to 0.
 	if ps.playerIndex == len(ps.players) {
 		ps.playerIndex = 0
 	}
