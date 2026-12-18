@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"math/rand"
 
-	"gitlab.fi.muni.cz/pv260/RedHat/team-5/tictactoe/internal/domain/models"
+	"github.com/nod3zer0/go-tic-tac-toe/internal/domain/models"
 )
 
 type SwapMove struct {

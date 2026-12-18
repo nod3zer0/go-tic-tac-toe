@@ -1,4 +1,4 @@
-module gitlab.fi.muni.cz/pv260/RedHat/team-5/tictactoe
+module github.com/nod3zer0/go-tic-tac-toe
 
 go 1.24.1
 

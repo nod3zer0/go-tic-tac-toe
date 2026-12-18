@@ -1,0 +1,54 @@
++-+-+-+
+| | | |
++-+-+-+
+| | | |
++-+-+-+
+| | | |
++-+-+-+
+
+Player X's turn
+Enter your move: +-+-+-+
+|X| | |
++-+-+-+
+| | | |
++-+-+-+
+| | | |
++-+-+-+
+
+Player O's turn
+Enter your move: +-+-+-+
+|X|O| |
++-+-+-+
+| | | |
++-+-+-+
+| | | |
++-+-+-+
+
+Player X's turn
+Enter your move: +-+-+-+
+|X|O| |
++-+-+-+
+|X| | |
++-+-+-+
+| | | |
++-+-+-+
+
+Player O's turn
+Enter your move: +-+-+-+
+|X|O| |
++-+-+-+
+|X|O| |
++-+-+-+
+| | | |
++-+-+-+
+
+Player X's turn
+Enter your move: +-+-+-+
+|X|O| |
++-+-+-+
+|X|O| |
++-+-+-+
+|X| | |
++-+-+-+
+
+Player X wins!

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"gitlab.fi.muni.cz/pv260/RedHat/team-5/tictactoe/internal/domain/models"
-	dservices "gitlab.fi.muni.cz/pv260/RedHat/team-5/tictactoe/internal/domain/services"
+	"github.com/nod3zer0/go-tic-tac-toe/internal/domain/models"
+	dservices "github.com/nod3zer0/go-tic-tac-toe/internal/domain/services"
 )
 
 func testData() (ms dservices.MoveService, player models.Player, size int) {

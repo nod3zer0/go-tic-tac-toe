@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Go tic-tac-toe architecture</title>
+  <desc id="desc">CLI input flows through application orchestration to domain services and models, with five reversible move implementations. An example board shows X completing a column.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#4c7320"/></marker>
+    <style>
+      .box{fill:#f6f8f4;stroke:#9aac88;stroke-width:1.5}.accent{fill:#eaf7d7;stroke:#4c7320;stroke-width:1.5}.label{font:600 15px monospace;fill:#1b2118}.detail{font:13px monospace;fill:#566050}.small{font:12px monospace;fill:#566050}.arrow{fill:none;stroke:#4c7320;stroke-width:1.7;marker-end:url(#arrow)}.grid{stroke:#4c7320;stroke-width:2}.symbol{font:600 28px monospace;fill:#355612;text-anchor:middle}
+    </style>
+  </defs>
+  <text x="32" y="36" class="label">INPUT / OUTPUT</text>
+  <rect x="32" y="52" width="500" height="66" rx="10" class="accent"/>
+  <text x="52" y="80" class="label">cmd/tic-tac-toe</text>
+  <text x="52" y="101" class="detail">flags · stdin/stdout · help</text>
+  <path d="M282 118v36" class="arrow"/>
+  <rect x="32" y="162" width="500" height="82" rx="10" class="box"/>
+  <text x="52" y="191" class="label">application / TicTacToe.Play</text>
+  <text x="52" y="214" class="detail">turn loop · input parsing · board rendering</text>
+  <text x="52" y="233" class="detail">winner reporting</text>
+  <path d="M282 244v36" class="arrow"/>
+  <rect x="32" y="288" width="500" height="82" rx="10" class="box"/>
+  <text x="52" y="317" class="label">domain / services</text>
+  <text x="52" y="340" class="detail">PlayerService · MoveService · OutcomeService</text>
+  <text x="52" y="359" class="detail">turns · move execution · outcome detection</text>
+  <path d="M282 370v36" class="arrow"/>
+  <rect x="32" y="414" width="500" height="82" rx="10" class="accent"/>
+  <text x="52" y="443" class="label">domain / models</text>
+  <text x="52" y="466" class="detail">Board · Coordinates · Player · Symbol</text>
+  <text x="52" y="485" class="detail">Move: Apply + Revert</text>
+  <path d="M532 448h66" class="arrow"/>
+  <rect x="606" y="360" width="322" height="136" rx="10" class="box"/>
+  <text x="626" y="390" class="label">reversible moves</text>
+  <text x="626" y="416" class="detail">Basic · Place · Swap</text>
+  <text x="626" y="440" class="detail">Remove · Rollback</text>
+  <text x="626" y="473" class="small">shared interface, independent rules</text>
+  <text x="610" y="36" class="label">EXAMPLE / X WINS</text>
+  <g transform="translate(638 62)">
+    <path d="M0 0h210M0 70h210M0 140h210M0 210h210M0 0v210M70 0v210M140 0v210M210 0v210" class="grid"/>
+    <text x="35" y="48" class="symbol">X</text><text x="105" y="48" class="symbol">O</text>
+    <text x="35" y="118" class="symbol">X</text><text x="105" y="118" class="symbol">O</text>
+    <text x="35" y="188" class="symbol">X</text>
+  </g>
+  <text x="662" y="302" class="detail">0 0 → 0 1 → 1 0 → 1 1 → 2 0</text>
+  <text x="680" y="329" class="label">winning sequence = 3</text>
+</svg>

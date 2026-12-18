@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	aservices "gitlab.fi.muni.cz/pv260/RedHat/team-5/tictactoe/internal/application/services"
+	aservices "github.com/nod3zer0/go-tic-tac-toe/internal/application/services"
 )
 
 const (
